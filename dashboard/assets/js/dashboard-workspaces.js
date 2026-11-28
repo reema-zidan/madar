@@ -28,7 +28,7 @@
                 if (element.name) next[element.name] = element.value.trim();
             });
             save(contentKey, next);
-            document.getElementById('workspaceStatus').textContent = 'تم حفظ محتوى الصفحة بنجاح.';
+            contentForm.querySelector('.workspace-status').textContent = 'تم حفظ محتوى الصفحة بنجاح.';
         });
     }
 
@@ -47,7 +47,7 @@
                 if (element.name) next[element.name] = element.checked;
             });
             save(sectionsKey, next);
-            document.getElementById('workspaceStatus').textContent = 'تم حفظ إعدادات الأقسام والعناصر بنجاح.';
+            sectionsForm.querySelector('.workspace-status').textContent = 'تم حفظ إعدادات الأقسام والعناصر بنجاح.';
         });
     }
 
@@ -64,7 +64,7 @@
                 if (element.name) next[element.name] = element.value;
             });
             save(contentKey, next);
-            document.getElementById('workspaceStatus').textContent = 'تم حفظ الألوان ونمط الخط بنجاح.';
+            appearanceForm.querySelector('.workspace-status').textContent = 'تم حفظ الألوان ونمط الخط بنجاح.';
         });
     }
 
@@ -81,7 +81,7 @@
                 if (element.name) next[element.name] = element.value.trim();
             });
             save(mediaKey, next);
-            document.getElementById('workspaceStatus').textContent = 'تم حفظ روابط الصور والوسائط بنجاح.';
+            mediaForm.querySelector('.workspace-status').textContent = 'تم حفظ روابط الصور والوسائط بنجاح.';
         });
     }
 })();

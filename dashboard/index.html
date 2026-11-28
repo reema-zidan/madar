@@ -9,8 +9,11 @@
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <style>.dashboard-view[hidden] { display: none !important; }</style>
 </head>
 <body class="dashboard-body">
+    <div class="dashboard-view" data-dashboard-view="overview" data-page-title="تخصيص الموقع">
     <aside class="dashboard-sidebar">
         <div class="dashboard-brand">
             <img class="dashboard-brand-logo" src="../assets/images/madar-tech-logo.png" alt="مدار تك">
@@ -19,11 +22,11 @@
 
         <div class="sidebar-label">إعدادات الموقع</div>
         <nav class="dashboard-nav" aria-label="أقسام لوحة تخصيص الموقع">
-            <a class="dashboard-nav-link active" href="index.html" aria-current="page"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>نظرة عامة</span></a>
-            <a class="dashboard-nav-link" href="content.html"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>محتوى الصفحة</span></a>
-            <a class="dashboard-nav-link" href="sections.html"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>الأقسام والعناصر</span></a>
-            <a class="dashboard-nav-link" href="appearance.html"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>الألوان والخطوط</span></a>
-            <a class="dashboard-nav-link" href="media.html"><i class="fa-solid fa-image" aria-hidden="true"></i><span>الصور والوسائط</span></a>
+            <a class="dashboard-nav-link active" href="#view-overview" aria-current="page" data-dashboard-route="overview"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>نظرة عامة</span></a>
+            <a class="dashboard-nav-link" href="#view-content" data-dashboard-route="content"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>محتوى الصفحة</span></a>
+            <a class="dashboard-nav-link" href="#view-sections" data-dashboard-route="sections"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>الأقسام والعناصر</span></a>
+            <a class="dashboard-nav-link" href="#view-appearance" data-dashboard-route="appearance"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>الألوان والخطوط</span></a>
+            <a class="dashboard-nav-link" href="#view-media" data-dashboard-route="media"><i class="fa-solid fa-image" aria-hidden="true"></i><span>الصور والوسائط</span></a>
         </nav>
 
         <div class="sidebar-site">
@@ -38,7 +41,7 @@
                 <span class="eyebrow">إدارة الموقع الرئيسي</span>
                 <h1 class="page-title">تخصيص الموقع</h1>
             </div>
-            <a class="draft-label text-decoration-none" href="admin.html"><i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i> لوحة الإدارة</a>
+            <a class="draft-label text-decoration-none" href="#view-admin" data-dashboard-route="admin"><i class="fa-solid fa-arrow-right-to-bracket" aria-hidden="true"></i> لوحة الإدارة</a>
         </header>
 
         <section class="intro-panel mb-4">
@@ -215,7 +218,220 @@
 
         <footer class="dashboard-footer">مدار تك <span aria-hidden="true">·</span> الهيكل الأساسي للوحة تخصيص الموقع</footer>
     </main>
+    </div>
+    <div class="dashboard-view" data-dashboard-view="admin" data-page-title="لوحة الإدارة" hidden>
+        <aside class="dashboard-sidebar">
+            <a class="dashboard-brand" href="#view-admin" data-dashboard-route="admin"><span class="brand-mark"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><span><strong>MADAR TECH</strong><small>لوحة الإدارة</small></span></a>
+            <div class="sidebar-label">القائمة الرئيسية</div>
+            <nav class="dashboard-nav" aria-label="القائمة الرئيسية">
+                <a class="dashboard-nav-link active" href="#view-admin" aria-current="page" data-dashboard-route="admin"><i class="fa-solid fa-grid-2" aria-hidden="true"></i><span>نظرة عامة</span></a>
+                <a class="dashboard-nav-link" href="#view-overview" data-dashboard-route="overview"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>تخصيص الموقع</span></a>
+                <a class="dashboard-nav-link" href="#view-courses" data-dashboard-route="courses"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>البرامج التدريبية</span></a>
+                <a class="dashboard-nav-link" href="#view-inquiries" data-dashboard-route="inquiries"><i class="fa-solid fa-inbox" aria-hidden="true"></i><span>الاستفسارات</span></a>
+            </nav>
+            <div class="sidebar-footer"><span class="admin-avatar">م</span><span><strong>مدير مدار تك</strong><small>مساحة الإدارة</small></span></div>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-topbar"><div><span class="eyebrow">مساحة الإدارة</span><h1 class="page-title">نظرة عامة</h1></div><a class="btn btn-outline-secondary btn-sm rounded-pill px-3" href="../index.html"><i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>عرض الموقع</a></header>
+            <section class="welcome-panel mb-4"><div><span class="welcome-label">مرحباً بك في لوحة مدار تك</span><h2>مساحة واحدة لمتابعة أنشطة المركز</h2><p>نظرة مختصرة على البرامج التدريبية والاستفسارات.</p></div><span class="welcome-icon" aria-hidden="true"><i class="fa-solid fa-chart-line"></i></span></section>
+            <section class="row g-3 mb-4" aria-label="ملخص المركز">
+                <div class="col-12 col-sm-6 col-xl-4"><article class="summary-card"><span class="summary-icon lime"><i class="fa-solid fa-book-open" aria-hidden="true"></i></span><div><p>البرامج التدريبية</p><strong>٣</strong><small>برامج معروضة</small></div></article></div>
+                <div class="col-12 col-sm-6 col-xl-4"><article class="summary-card"><span class="summary-icon blue"><i class="fa-solid fa-inbox" aria-hidden="true"></i></span><div><p>الاستفسارات</p><strong>١٢</strong><small>إجمالي الاستفسارات</small></div></article></div>
+                <div class="col-12 col-sm-6 col-xl-4"><article class="summary-card"><span class="summary-icon pale"><i class="fa-solid fa-users" aria-hidden="true"></i></span><div><p>الخدمات</p><strong>٤</strong><small>خدمات المركز</small></div></article></div>
+            </section>
+            <section class="content-panel mb-4">
+                <div class="panel-heading"><div><span class="eyebrow">ملخص المحتوى</span><h2>البرامج التدريبية</h2></div><a class="panel-link" href="#view-courses" data-dashboard-route="courses">عرض الكل <i class="fa-solid fa-arrow-left me-1" aria-hidden="true"></i></a></div>
+                <div class="table-responsive"><table class="table dashboard-table align-middle mb-0"><thead><tr><th scope="col">البرنامج</th><th scope="col">التصنيف</th><th scope="col">الحالة</th></tr></thead><tbody><tr><td class="fw-semibold">Front-End Development</td><td>تطوير الويب</td><td><span class="status-badge">متاح</span></td></tr><tr><td class="fw-semibold">Artificial Intelligence</td><td>الذكاء الاصطناعي</td><td><span class="status-badge">متاح</span></td></tr><tr><td class="fw-semibold">Digital Skills</td><td>المهارات الرقمية</td><td><span class="status-badge">متاح</span></td></tr></tbody></table></div>
+            </section>
+            <section class="content-panel">
+                <div class="panel-heading"><div><span class="eyebrow">روابط سريعة</span><h2>صفحات الإدارة</h2></div></div>
+                <div class="row g-3">
+                    <div class="col-md-6"><a class="quick-link-card" href="#view-overview" data-dashboard-route="overview"><span class="quick-link-icon"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span><span><strong>تخصيص الموقع</strong><small>إدارة نصوص ومظهر الموقع</small></span><i class="fa-solid fa-arrow-left me-auto" aria-hidden="true"></i></a></div>
+                    <div class="col-md-6"><a class="quick-link-card" href="#view-inquiries" data-dashboard-route="inquiries"><span class="quick-link-icon"><i class="fa-solid fa-inbox" aria-hidden="true"></i></span><span><strong>الاستفسارات</strong><small>استعراض نماذج الاستفسارات</small></span><i class="fa-solid fa-arrow-left me-auto" aria-hidden="true"></i></a></div>
+                </div>
+            </section>
+            <footer class="dashboard-footer">مدار تك <span aria-hidden="true">·</span> واجهة لوحة الإدارة</footer>
+        </main>
+    </div>
+
+    <div class="dashboard-view" data-dashboard-view="appearance" data-page-title="الألوان والخطوط" hidden>
+        <aside class="dashboard-sidebar">
+            <div class="dashboard-brand"><img class="dashboard-brand-logo" src="../assets/images/madar-tech-logo.png" alt="مدار تك"><span><small>محرر الموقع</small></span></div>
+            <div class="sidebar-label">إعدادات الموقع</div>
+            <nav class="dashboard-nav" aria-label="أقسام لوحة تخصيص الموقع">
+                <a class="dashboard-nav-link" href="#view-overview" data-dashboard-route="overview"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>نظرة عامة</span></a>
+                <a class="dashboard-nav-link" href="#view-content" data-dashboard-route="content"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>محتوى الصفحة</span></a>
+                <a class="dashboard-nav-link" href="#view-sections" data-dashboard-route="sections"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>الأقسام والعناصر</span></a>
+                <a class="dashboard-nav-link active" href="#view-appearance" aria-current="page" data-dashboard-route="appearance"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>الألوان والخطوط</span></a>
+                <a class="dashboard-nav-link" href="#view-media" data-dashboard-route="media"><i class="fa-solid fa-image" aria-hidden="true"></i><span>الصور والوسائط</span></a>
+            </nav>
+            <div class="sidebar-site"><span class="site-status-dot" aria-hidden="true"></span><span><strong>موقع مدار تك</strong><small>الهوية البصرية</small></span></div>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-topbar"><div><span class="eyebrow">الهوية البصرية</span><h1 class="page-title">الألوان والخطوط</h1></div><a class="draft-label text-decoration-none" href="../index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> معاينة الموقع</a></header>
+            <section class="workspace-panel">
+                <form id="appearanceWorkspace">
+                    <div class="workspace-grid">
+                        <label class="workspace-field">اللون الأساسي<input name="primaryColor" type="color" value="#03213D"></label>
+                        <label class="workspace-field">لون التمييز<input name="accentColor" type="color" value="#D5E159"></label>
+                        <label class="workspace-field">لون الخلفيات<input name="backgroundColor" type="color" value="#DAD9D9"></label>
+                        <label class="workspace-field">نمط الخط<select name="fontFamily"><option value="'Segoe UI', Tahoma, sans-serif">Segoe UI</option><option value="Tahoma, Arial, sans-serif">Tahoma</option><option value="Arial, sans-serif">Arial</option><option value="'Noto Kufi Arabic', sans-serif">Noto Kufi Arabic</option></select></label>
+                    </div>
+                    <div class="workspace-actions"><button class="workspace-save" type="submit"><i class="fa-solid fa-floppy-disk ms-1" aria-hidden="true"></i>حفظ الألوان والخط</button><a class="workspace-link" href="#view-overview" data-dashboard-route="overview">العودة إلى النظرة العامة</a></div>
+                    <p id="appearanceWorkspaceStatus" class="workspace-status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <div class="dashboard-view" data-dashboard-view="content" data-page-title="محتوى الصفحة" hidden>
+        <aside class="dashboard-sidebar">
+            <div class="dashboard-brand"><img class="dashboard-brand-logo" src="../assets/images/madar-tech-logo.png" alt="مدار تك"><span><small>محرر الموقع</small></span></div>
+            <div class="sidebar-label">إعدادات الموقع</div>
+            <nav class="dashboard-nav" aria-label="أقسام لوحة تخصيص الموقع">
+                <a class="dashboard-nav-link" href="#view-overview" data-dashboard-route="overview"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>نظرة عامة</span></a>
+                <a class="dashboard-nav-link active" href="#view-content" aria-current="page" data-dashboard-route="content"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>محتوى الصفحة</span></a>
+                <a class="dashboard-nav-link" href="#view-sections" data-dashboard-route="sections"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>الأقسام والعناصر</span></a>
+                <a class="dashboard-nav-link" href="#view-appearance" data-dashboard-route="appearance"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>الألوان والخطوط</span></a>
+                <a class="dashboard-nav-link" href="#view-media" data-dashboard-route="media"><i class="fa-solid fa-image" aria-hidden="true"></i><span>الصور والوسائط</span></a>
+            </nav>
+            <div class="sidebar-site"><span class="site-status-dot" aria-hidden="true"></span><span><strong>موقع مدار تك</strong><small>محرر المحتوى</small></span></div>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-topbar"><div><span class="eyebrow">إدارة النصوص</span><h1 class="page-title">محتوى الصفحة</h1></div><a class="draft-label text-decoration-none" href="../index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> معاينة الموقع</a></header>
+            <section class="workspace-panel">
+                <form id="contentWorkspace">
+                    <div class="workspace-grid">
+                        <label class="workspace-field">النص فوق عنوان المقدمة<input name="heroEyebrow" type="text"></label>
+                        <label class="workspace-field">عنوان المقدمة<input name="heroTitle" type="text"></label>
+                        <label class="workspace-field" style="grid-column:1/-1">وصف المقدمة<textarea name="heroDescription"></textarea></label>
+                        <label class="workspace-field">عنوان «من نحن»<input name="aboutTitle" type="text"></label>
+                        <label class="workspace-field" style="grid-column:span 2">نبذة المؤسسة<textarea name="aboutDescription"></textarea></label>
+                        <label class="workspace-field" style="grid-column:1/-1">الرؤية<textarea name="vision"></textarea></label>
+                        <label class="workspace-field" style="grid-column:1/-1">الرسالة<textarea name="mission"></textarea></label>
+                        <label class="workspace-field">عنوان الخدمات<input name="servicesTitle" type="text"></label>
+                        <label class="workspace-field">عنوان البرامج<input name="programsTitle" type="text"></label>
+                        <label class="workspace-field">عنوان طريقة عملنا<input name="workTitle" type="text"></label>
+                        <label class="workspace-field">عنوان لماذا مدار تك<input name="whyTitle" type="text"></label>
+                        <label class="workspace-field">عنوان البرنامج الأول<input name="program1Title" type="text"></label>
+                        <label class="workspace-field" style="grid-column:span 2">وصف البرنامج الأول<textarea name="program1Description"></textarea></label>
+                        <label class="workspace-field">عنوان البرنامج الثاني<input name="program2Title" type="text"></label>
+                        <label class="workspace-field" style="grid-column:span 2">وصف البرنامج الثاني<textarea name="program2Description"></textarea></label>
+                        <label class="workspace-field">عنوان البرنامج الثالث<input name="program3Title" type="text"></label>
+                        <label class="workspace-field" style="grid-column:span 2">وصف البرنامج الثالث<textarea name="program3Description"></textarea></label>
+                        <label class="workspace-field">العنوان في التذييل<input name="footerAddress" type="text"></label>
+                        <label class="workspace-field">البريد الإلكتروني<input name="footerEmail" type="email"></label>
+                    </div>
+                    <div class="workspace-actions"><button class="workspace-save" type="submit"><i class="fa-solid fa-floppy-disk ms-1" aria-hidden="true"></i>حفظ محتوى الصفحة</button><a class="workspace-link" href="#view-overview" data-dashboard-route="overview">العودة إلى النظرة العامة</a></div>
+                    <p id="contentWorkspaceStatus" class="workspace-status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <div class="dashboard-view" data-dashboard-view="courses" data-page-title="البرامج التدريبية" hidden>
+        <aside class="dashboard-sidebar">
+            <a class="dashboard-brand" href="#view-admin" data-dashboard-route="admin"><span class="brand-mark"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><span><strong>MADAR TECH</strong><small>لوحة الإدارة</small></span></a>
+            <div class="sidebar-label">القائمة الرئيسية</div>
+            <nav class="dashboard-nav" aria-label="القائمة الرئيسية">
+                <a class="dashboard-nav-link" href="#view-admin" data-dashboard-route="admin"><i class="fa-solid fa-grid-2" aria-hidden="true"></i><span>نظرة عامة</span></a>
+                <a class="dashboard-nav-link" href="#view-overview" data-dashboard-route="overview"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>تخصيص الموقع</span></a>
+                <a class="dashboard-nav-link active" href="#view-courses" aria-current="page" data-dashboard-route="courses"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>البرامج التدريبية</span></a>
+                <a class="dashboard-nav-link" href="#view-inquiries" data-dashboard-route="inquiries"><i class="fa-solid fa-inbox" aria-hidden="true"></i><span>الاستفسارات</span></a>
+            </nav>
+            <div class="sidebar-footer"><span class="admin-avatar">م</span><span><strong>مدير مدار تك</strong><small>مساحة الإدارة</small></span></div>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-topbar"><div><span class="eyebrow">إدارة المحتوى</span><h1 class="page-title">البرامج التدريبية</h1></div><a class="btn btn-outline-secondary btn-sm rounded-pill px-3" href="../index.html"><i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>عرض الموقع</a></header>
+            <section class="content-panel"><div class="panel-heading"><div><span class="eyebrow">البرامج المنشورة</span><h2>قائمة البرامج</h2></div><span class="count-label">٣ برامج</span></div><div class="table-responsive"><table class="table dashboard-table align-middle mb-0"><thead><tr><th scope="col">اسم البرنامج</th><th scope="col">التصنيف</th><th scope="col">الوصف</th><th scope="col">الحالة</th></tr></thead><tbody><tr><td class="fw-semibold">Front-End Development</td><td>تطوير الويب</td><td>أساسيات تطوير واجهات المواقع الإلكترونية.</td><td><span class="status-badge">متاح</span></td></tr><tr><td class="fw-semibold">Artificial Intelligence</td><td>الذكاء الاصطناعي</td><td>أدوات الذكاء الاصطناعي وتطبيقاتها العملية.</td><td><span class="status-badge">متاح</span></td></tr><tr><td class="fw-semibold">Digital Skills</td><td>المهارات الرقمية</td><td>المهارات الرقمية والأدوات التقنية.</td><td><span class="status-badge">متاح</span></td></tr></tbody></table></div></section>
+            <footer class="dashboard-footer">مدار تك <span aria-hidden="true">·</span> واجهة لوحة الإدارة</footer>
+        </main>
+    </div>
+
+    <div class="dashboard-view" data-dashboard-view="inquiries" data-page-title="الاستفسارات" hidden>
+        <aside class="dashboard-sidebar">
+            <a class="dashboard-brand" href="#view-admin" data-dashboard-route="admin"><span class="brand-mark"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><span><strong>MADAR TECH</strong><small>لوحة الإدارة</small></span></a>
+            <div class="sidebar-label">القائمة الرئيسية</div>
+            <nav class="dashboard-nav" aria-label="القائمة الرئيسية">
+                <a class="dashboard-nav-link" href="#view-admin" data-dashboard-route="admin"><i class="fa-solid fa-grid-2" aria-hidden="true"></i><span>نظرة عامة</span></a>
+                <a class="dashboard-nav-link" href="#view-overview" data-dashboard-route="overview"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>تخصيص الموقع</span></a>
+                <a class="dashboard-nav-link" href="#view-courses" data-dashboard-route="courses"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>البرامج التدريبية</span></a>
+                <a class="dashboard-nav-link active" href="#view-inquiries" aria-current="page" data-dashboard-route="inquiries"><i class="fa-solid fa-inbox" aria-hidden="true"></i><span>الاستفسارات</span></a>
+            </nav>
+            <div class="sidebar-footer"><span class="admin-avatar">م</span><span><strong>مدير مدار تك</strong><small>مساحة الإدارة</small></span></div>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-topbar"><div><span class="eyebrow">التواصل</span><h1 class="page-title">الاستفسارات</h1></div><a class="btn btn-outline-secondary btn-sm rounded-pill px-3" href="../index.html"><i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>عرض الموقع</a></header>
+            <section class="content-panel"><div class="panel-heading"><div><span class="eyebrow">رسائل التواصل</span><h2>قائمة الاستفسارات</h2></div><span class="count-label">عرض تجريبي</span></div><div class="empty-state"><span class="empty-state-icon"><i class="fa-solid fa-inbox" aria-hidden="true"></i></span><h3>لا توجد استفسارات لعرضها</h3><p>ستظهر هنا واجهة الاستفسارات عند ربط اللوحة بمصدر بيانات.</p></div><div class="table-responsive"><table class="table dashboard-table align-middle mb-0"><thead><tr><th scope="col">الاسم</th><th scope="col">البريد الإلكتروني</th><th scope="col">رقم الهاتف</th><th scope="col">الرسالة</th><th scope="col">التاريخ</th></tr></thead><tbody><tr><td colspan="5" class="text-center text-muted py-4">لا توجد بيانات حالياً</td></tr></tbody></table></div></section>
+            <footer class="dashboard-footer">مدار تك <span aria-hidden="true">·</span> واجهة لوحة الإدارة</footer>
+        </main>
+    </div>
+
+    <div class="dashboard-view" data-dashboard-view="media" data-page-title="الصور والوسائط" hidden>
+        <aside class="dashboard-sidebar">
+            <div class="dashboard-brand"><img class="dashboard-brand-logo" src="../assets/images/madar-tech-logo.png" alt="مدار تك"><span><small>محرر الموقع</small></span></div>
+            <div class="sidebar-label">إعدادات الموقع</div>
+            <nav class="dashboard-nav" aria-label="أقسام لوحة تخصيص الموقع">
+                <a class="dashboard-nav-link" href="#view-overview" data-dashboard-route="overview"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>نظرة عامة</span></a>
+                <a class="dashboard-nav-link" href="#view-content" data-dashboard-route="content"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>محتوى الصفحة</span></a>
+                <a class="dashboard-nav-link" href="#view-sections" data-dashboard-route="sections"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>الأقسام والعناصر</span></a>
+                <a class="dashboard-nav-link" href="#view-appearance" data-dashboard-route="appearance"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>الألوان والخطوط</span></a>
+                <a class="dashboard-nav-link active" href="#view-media" aria-current="page" data-dashboard-route="media"><i class="fa-solid fa-image" aria-hidden="true"></i><span>الصور والوسائط</span></a>
+            </nav>
+            <div class="sidebar-site"><span class="site-status-dot" aria-hidden="true"></span><span><strong>موقع مدار تك</strong><small>الصور والوسائط</small></span></div>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-topbar"><div><span class="eyebrow">المكتبة المرئية</span><h1 class="page-title">الصور والوسائط</h1></div><a class="draft-label text-decoration-none" href="../index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> معاينة الموقع</a></header>
+            <section class="workspace-panel">
+                <form id="mediaWorkspace">
+                    <div class="workspace-grid">
+                        <label class="workspace-field" style="grid-column:1/-1">رابط الشعار<input name="logo" type="text" placeholder="../assets/images/madar-tech-logo.png"></label>
+                        <label class="workspace-field" style="grid-column:1/-1">صورة المقدمة الأولى<input name="hero1" type="url" placeholder="https://..."></label>
+                        <label class="workspace-field" style="grid-column:1/-1">صورة المقدمة الثانية<input name="hero2" type="url" placeholder="https://..."></label>
+                        <label class="workspace-field" style="grid-column:1/-1">صورة المقدمة الثالثة<input name="hero3" type="url" placeholder="https://..."></label>
+                    </div>
+                    <div class="workspace-actions"><button class="workspace-save" type="submit"><i class="fa-solid fa-floppy-disk ms-1" aria-hidden="true"></i>حفظ روابط الوسائط</button><a class="workspace-link" href="#view-overview" data-dashboard-route="overview">العودة إلى النظرة العامة</a></div>
+                    <p id="mediaWorkspaceStatus" class="workspace-status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </main>
+    </div>
+
+    <div class="dashboard-view" data-dashboard-view="sections" data-page-title="الأقسام والعناصر" hidden>
+        <aside class="dashboard-sidebar">
+            <div class="dashboard-brand"><img class="dashboard-brand-logo" src="../assets/images/madar-tech-logo.png" alt="مدار تك"><span><small>محرر الموقع</small></span></div>
+            <div class="sidebar-label">إعدادات الموقع</div>
+            <nav class="dashboard-nav" aria-label="أقسام لوحة تخصيص الموقع">
+                <a class="dashboard-nav-link" href="#view-overview" data-dashboard-route="overview"><i class="fa-solid fa-sliders" aria-hidden="true"></i><span>نظرة عامة</span></a>
+                <a class="dashboard-nav-link" href="#view-content" data-dashboard-route="content"><i class="fa-solid fa-file-lines" aria-hidden="true"></i><span>محتوى الصفحة</span></a>
+                <a class="dashboard-nav-link active" href="#view-sections" aria-current="page" data-dashboard-route="sections"><i class="fa-solid fa-layer-group" aria-hidden="true"></i><span>الأقسام والعناصر</span></a>
+                <a class="dashboard-nav-link" href="#view-appearance" data-dashboard-route="appearance"><i class="fa-solid fa-palette" aria-hidden="true"></i><span>الألوان والخطوط</span></a>
+                <a class="dashboard-nav-link" href="#view-media" data-dashboard-route="media"><i class="fa-solid fa-image" aria-hidden="true"></i><span>الصور والوسائط</span></a>
+            </nav>
+            <div class="sidebar-site"><span class="site-status-dot" aria-hidden="true"></span><span><strong>موقع مدار تك</strong><small>إدارة الأقسام</small></span></div>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-topbar"><div><span class="eyebrow">توزيع الصفحة</span><h1 class="page-title">الأقسام والعناصر</h1></div><a class="draft-label text-decoration-none" href="../index.html" target="_blank" rel="noopener noreferrer"><i class="fa-solid fa-up-right-from-square" aria-hidden="true"></i> معاينة الموقع</a></header>
+            <section class="workspace-panel">
+                <form id="sectionsWorkspace">
+                    <div class="section-editor-row"><div><strong>شريط التنقل</strong><small>الشعار والروابط والأزرار</small></div><span></span><label class="switch-control"><input name="navbar" type="checkbox"><span>ظهور القسم</span></label></div>
+                    <div class="section-editor-row"><div><strong>مقدمة الصفحة</strong><small>شرائح العرض والعنوان والأزرار</small></div><span></span><label class="switch-control"><input name="hero" type="checkbox"><span>ظهور القسم</span></label></div>
+                    <div class="section-editor-row"><div><strong>من نحن</strong><small>النبذة والرؤية والرسالة</small></div><span></span><label class="switch-control"><input name="about" type="checkbox"><span>ظهور القسم</span></label></div>
+                    <div class="section-editor-row"><div><strong>خدماتنا</strong><small>بطاقات الخدمات الأربع</small></div><span></span><label class="switch-control"><input name="services" type="checkbox"><span>ظهور القسم</span></label></div>
+                    <div class="section-editor-row"><div><strong>البرامج التدريبية</strong><small>بطاقات البرامج المعروضة</small></div><span></span><label class="switch-control"><input name="programs" type="checkbox"><span>ظهور القسم</span></label></div>
+                    <div class="section-editor-row"><div><strong>طريقة عملنا</strong><small>مراحل الرحلة التعليمية</small></div><span></span><label class="switch-control"><input name="howWeWork" type="checkbox"><span>ظهور القسم</span></label></div>
+                    <div class="section-editor-row"><div><strong>لماذا مدار تك؟</strong><small>نقاط تميز المؤسسة</small></div><span></span><label class="switch-control"><input name="whyMadar" type="checkbox"><span>ظهور القسم</span></label></div>
+                    <div class="section-editor-row"><div><strong>التذييل</strong><small>بيانات التواصل والروابط</small></div><span></span><label class="switch-control"><input name="footer" type="checkbox"><span>ظهور القسم</span></label></div>
+                    <div class="workspace-actions"><button class="workspace-save" type="submit"><i class="fa-solid fa-floppy-disk ms-1" aria-hidden="true"></i>حفظ إعدادات الأقسام</button><a class="workspace-link" href="../index.html" target="_blank" rel="noopener noreferrer">معاينة الموقع</a></div>
+                    <p id="sectionsWorkspaceStatus" class="workspace-status" role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </main>
+    </div>
+
     <script src="../assets/js/script.js"></script>
     <script src="assets/js/editor.js"></script>
+    <script src="assets/js/dashboard-workspaces.js"></script>
+    <script src="assets/js/dashboard-navigation.js"></script>
 </body>
 </html>

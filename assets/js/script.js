@@ -189,10 +189,10 @@ document.addEventListener('DOMContentLoaded', function () {
         publicNavbar.appendChild(languageSelect);
     }
 
-    const dashboardTopbar = document.querySelector('.dashboard-topbar');
-    if (dashboardTopbar) {
-        dashboardTopbar.appendChild(languageSelect.cloneNode(true));
-    }
+    const dashboardTopbars = document.querySelectorAll('.dashboard-topbar');
+    dashboardTopbars.forEach(function (topbar) {
+        topbar.appendChild(languageSelect.cloneNode(true));
+    });
 
     const themeToggle = document.createElement('button');
     themeToggle.type = 'button';
@@ -205,12 +205,13 @@ document.addEventListener('DOMContentLoaded', function () {
     if (publicNavbar) {
         publicNavbar.appendChild(themeToggle);
     }
-    if (dashboardTopbar) {
-        dashboardTopbar.appendChild(themeToggle.cloneNode(true));
-        dashboardTopbar.lastElementChild.addEventListener('click', function () {
+    dashboardTopbars.forEach(function (topbar) {
+        const topbarThemeToggle = themeToggle.cloneNode(true);
+        topbarThemeToggle.addEventListener('click', function () {
             applyTheme(document.documentElement.dataset.theme === 'dark' ? 'light' : 'dark');
         });
-    }
+        topbar.appendChild(topbarThemeToggle);
+    });
 
     const applyTheme = function (theme) {
         const isDark = theme === 'dark';
