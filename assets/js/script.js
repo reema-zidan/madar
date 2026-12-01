@@ -424,6 +424,14 @@ document.addEventListener('DOMContentLoaded', function () {
             const phone = document.getElementById('phone').value;
             const message = document.getElementById('message').value;
 
+            fetch('/api/inquiries', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: name, email: email, phone: phone, message: message })
+            }).catch(function (error) {
+                console.warn('تعذر حفظ الاستفسار في قاعدة البيانات.', error);
+            });
+
             // Target phone number for Madar Tech WhatsApp
             const madarPhone = "970590000000"; // يمكن استبداله برقم المؤسسة الصحيح
 
