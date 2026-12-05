@@ -1,17 +1,43 @@
 (function () {
+    function handleError(error) {
+        if (window.MadarDashboardErrors) window.MadarDashboardErrors.handle(error);
+    }
+
+    function readResponse(response) {
+        if (!response.ok) {
+            var error = new Error('Dashboard request failed');
+            error.status = response.status;
+            throw error;
+        }
+        return response.json();
+    }
+
     function read(kind) {
         return fetch('/api/settings/' + kind).then(function (response) {
-            return response.ok ? response.json() : {};
+            if (!response.ok) {
+                var error = new Error('Settings request failed');
+                error.status = response.status;
+                throw error;
+            }
+            return response.json();
         });
     }
 
     function save(kind, value) {
+        var headers = { 'Content-Type': 'application/json' };
+        if (window.MadarDashboardAuth) {
+            headers['X-CSRF-Token'] = window.MadarDashboardAuth.csrfToken;
+        }
         return fetch('/api/settings/' + kind, {
             method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
+            headers: headers,
             body: JSON.stringify(value)
         }).then(function (response) {
-            if (!response.ok) throw new Error('Save failed');
+            if (!response.ok) {
+                var error = new Error('Save failed');
+                error.status = response.status;
+                throw error;
+            }
             return response.json();
         });
     }
@@ -22,7 +48,7 @@
             Array.from(contentForm.elements).forEach(function (element) {
                 if (element.name && content[element.name] !== undefined) element.value = content[element.name];
             });
-        }).catch(function () {});
+        }).catch(handleError);
         contentForm.addEventListener('submit', function (event) {
             event.preventDefault();
             read('content').then(function (content) {
@@ -33,7 +59,8 @@
                 return save('content', next);
             }).then(function () {
                 contentForm.querySelector('.workspace-status').textContent = 'تم حفظ محتوى الصفحة في قاعدة البيانات بنجاح.';
-            }).catch(function () {
+            }).catch(function (error) {
+                handleError(error);
                 contentForm.querySelector('.workspace-status').textContent = 'تعذر حفظ محتوى الصفحة في قاعدة البيانات.';
             });
         });
@@ -47,7 +74,7 @@
                     element.checked = sections[element.name] === undefined ? true : sections[element.name] !== false;
                 }
             });
-        }).catch(function () {});
+        }).catch(handleError);
         sectionsForm.addEventListener('submit', function (event) {
             event.preventDefault();
             var next = {};
@@ -56,7 +83,8 @@
             });
             save('sections', next).then(function () {
                 sectionsForm.querySelector('.workspace-status').textContent = 'تم حفظ إعدادات الأقسام في قاعدة البيانات بنجاح.';
-            }).catch(function () {
+            }).catch(function (error) {
+                handleError(error);
                 sectionsForm.querySelector('.workspace-status').textContent = 'تعذر حفظ إعدادات الأقسام.';
             });
         });
@@ -68,7 +96,7 @@
             Array.from(appearanceForm.elements).forEach(function (element) {
                 if (element.name && appearance[element.name] !== undefined) element.value = appearance[element.name];
             });
-        }).catch(function () {});
+        }).catch(handleError);
         appearanceForm.addEventListener('submit', function (event) {
             event.preventDefault();
             read('content').then(function (appearance) {
@@ -79,7 +107,8 @@
                 return save('content', next);
             }).then(function () {
                 appearanceForm.querySelector('.workspace-status').textContent = 'تم حفظ الألوان ونمط الخط في قاعدة البيانات بنجاح.';
-            }).catch(function () {
+            }).catch(function (error) {
+                handleError(error);
                 appearanceForm.querySelector('.workspace-status').textContent = 'تعذر حفظ الألوان ونمط الخط.';
             });
         });
@@ -91,7 +120,7 @@
             Array.from(mediaForm.elements).forEach(function (element) {
                 if (element.name && media[element.name] !== undefined) element.value = media[element.name];
             });
-        }).catch(function () {});
+        }).catch(handleError);
         mediaForm.addEventListener('submit', function (event) {
             event.preventDefault();
             var next = {};
@@ -100,14 +129,15 @@
             });
             save('media', next).then(function () {
                 mediaForm.querySelector('.workspace-status').textContent = 'تم حفظ روابط الصور والوسائط في قاعدة البيانات بنجاح.';
-            }).catch(function () {
+            }).catch(function (error) {
+                handleError(error);
                 mediaForm.querySelector('.workspace-status').textContent = 'تعذر حفظ روابط الوسائط.';
             });
         });
     }
 
     fetch('/api/courses')
-        .then(function (response) { return response.ok ? response.json() : []; })
+        .then(readResponse)
         .then(function (courses) {
             var courseViews = document.querySelectorAll('[data-dashboard-view="courses"], [data-dashboard-view="admin"]');
             courseViews.forEach(function (view) {
@@ -115,10 +145,11 @@
                 if (count) count.textContent = courses.length + ' برامج';
             });
         })
-        .catch(function () {});
+        .catch(handleError);
 
-    fetch('/api/inquiries')
-        .then(function (response) { return response.ok ? response.json() : []; })
+    function loadInquiries() {
+        fetch('/api/inquiries')
+        .then(readResponse)
         .then(function (inquiries) {
             var view = document.querySelector('[data-dashboard-view="inquiries"]');
             if (!view) return;
@@ -133,7 +164,15 @@
                 return '<tr><td>' + escapeHtml(item.name) + '</td><td>' + escapeHtml(item.email) + '</td><td>' + escapeHtml(item.phone) + '</td><td>' + escapeHtml(item.message) + '</td><td>' + date + '</td></tr>';
             }).join('') : '<tr><td colspan="5" class="text-center text-muted py-4">لا توجد بيانات حالياً</td></tr>';
         })
-        .catch(function () {});
+        .catch(handleError);
+    }
+
+    window.addEventListener('madar:authenticated', function () {
+        if (window.MadarDashboardAuth &&
+            window.MadarDashboardAuth.session.user.role === 'admin') {
+            loadInquiries();
+        }
+    });
 
     function escapeHtml(value) {
         var div = document.createElement('div');

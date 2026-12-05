@@ -1,4 +1,8 @@
 (function () {
+    function handleError(error) {
+        if (window.MadarDashboardErrors) window.MadarDashboardErrors.handle(error);
+    }
+
     var form = document.getElementById('contentEditor');
     if (!form) return;
 
@@ -34,7 +38,7 @@
                 }
             });
         })
-        .catch(function () {});
+        .catch(handleError);
 
     var status = document.getElementById('editorStatus');
     form.addEventListener('submit', function (event) {
@@ -45,13 +49,20 @@
         });
         fetch('/api/settings/content', {
             method: 'PUT',
-            headers: { 'Content-Type': 'application/json' },
+            headers: {
+                'Content-Type': 'application/json',
+                'X-CSRF-Token': window.MadarDashboardAuth ? window.MadarDashboardAuth.csrfToken : ''
+            },
             body: JSON.stringify(content)
         }).then(function (response) {
-            status.textContent = response.ok
-                ? 'تم حفظ التغييرات في قاعدة البيانات بنجاح.'
-                : 'تعذر حفظ التغييرات في قاعدة البيانات.';
-        }).catch(function () {
+            if (!response.ok) {
+                var error = new Error('تعذر حفظ التغييرات في قاعدة البيانات.');
+                error.status = response.status;
+                throw error;
+            }
+            status.textContent = 'تم حفظ التغييرات في قاعدة البيانات بنجاح.';
+        }).catch(function (error) {
+            handleError(error);
             status.textContent = 'تعذر الاتصال بقاعدة البيانات.';
         });
     });

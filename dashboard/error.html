@@ -1,0 +1,48 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="معالجة أخطاء لوحة مدار تك ومعاينة سيناريوهاتها">
+    <title>حالة الطلب | مدار تك</title>
+    <script>document.documentElement.dataset.theme = localStorage.getItem('madar-theme') || 'light';</script>
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="assets/css/dashboard.css">
+    <link rel="stylesheet" href="assets/css/admin.css">
+    <link rel="stylesheet" href="assets/css/dashboard-login.css">
+    <link rel="stylesheet" href="assets/css/dashboard-error.css">
+</head>
+<body class="dashboard-body dashboard-login-page">
+    <main class="dashboard-login-shell dashboard-error-shell">
+        <a class="dashboard-login-brand" href="../index.html">
+            <img src="../assets/images/madar-tech-logo.png" alt="">
+            <span><strong>MADAR TECH</strong><small>لوحة مدار تك</small></span>
+        </a>
+        <section class="dashboard-login-card dashboard-error-card" aria-labelledby="errorTitle">
+            <span class="dashboard-login-icon dashboard-error-icon" aria-hidden="true"><i class="fa-solid fa-triangle-exclamation"></i></span>
+            <span class="eyebrow">حالة الطلب</span>
+            <p class="dashboard-error-code" data-error-code></p>
+            <h1 id="errorTitle" data-error-title>تعذر إكمال الطلب</h1>
+            <p class="dashboard-login-description" data-error-message></p>
+
+            <div class="dashboard-error-actions">
+                <button class="btn btn-primary user-primary-button" type="button" data-error-retry>إعادة المحاولة</button>
+                <a class="btn btn-outline-secondary" href="index.html#view-overview" data-error-dashboard>العودة إلى لوحة التحكم</a>
+                <a class="btn btn-outline-secondary" href="login.html" data-error-login hidden>تسجيل الدخول</a>
+            </div>
+
+            <details class="dashboard-error-scenarios">
+                <summary>معاينة جميع سيناريوهات الأخطاء</summary>
+                <p>المعاينات أدناه للعرض فقط؛ لا ترسل طلبات حقيقية ولا تغيّر بيانات.</p>
+                <label for="errorScenario">اختر سيناريو</label>
+                <select id="errorScenario" class="form-select" data-error-scenario></select>
+                <a class="dashboard-error-preview-link" data-error-preview-link href="?preview=500">فتح المعاينة المختارة</a>
+                <ul data-error-scenario-list></ul>
+            </details>
+        </section>
+        <a class="dashboard-login-back" href="../index.html"><i class="fa-solid fa-arrow-right-long ms-2" aria-hidden="true"></i>العودة إلى الموقع</a>
+    </main>
+    <script src="assets/js/dashboard-error.js"></script>
+</body>
+</html>

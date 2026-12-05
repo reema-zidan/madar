@@ -1,0 +1,77 @@
+.dashboard-error-shell {
+    width: min(100%, 620px);
+}
+
+.dashboard-error-card {
+    text-align: right;
+}
+
+.dashboard-error-icon {
+    color: #842029;
+    background: #f8d7da;
+}
+
+.dashboard-error-code {
+    margin: 0;
+    color: var(--dashboard-muted);
+    font-size: 0.9rem;
+    font-weight: 700;
+    letter-spacing: 0.08em;
+}
+
+.dashboard-error-card h1 {
+    margin-top: 0.25rem;
+}
+
+.dashboard-error-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.65rem;
+}
+
+.dashboard-error-actions .btn {
+    min-height: 44px;
+    align-content: center;
+}
+
+.dashboard-error-scenarios {
+    margin-top: 1.5rem;
+    padding-top: 1rem;
+    border-top: 1px solid var(--dashboard-border);
+}
+
+.dashboard-error-scenarios summary {
+    color: var(--dashboard-blue);
+    cursor: pointer;
+    font-weight: 700;
+}
+
+.dashboard-error-scenarios p,
+.dashboard-error-scenarios label {
+    margin-top: 0.75rem;
+    color: var(--dashboard-muted);
+    font-size: 0.85rem;
+}
+
+.dashboard-error-scenarios ul {
+    display: grid;
+    gap: 0.5rem;
+    margin: 1rem 0 0;
+    padding-right: 1.25rem;
+}
+
+.dashboard-error-preview-link {
+    display: inline-block;
+    margin-top: 0.75rem;
+}
+
+.dashboard-error-examples {
+    display: block;
+    margin-top: 1rem;
+    text-align: center;
+    font-size: 0.85rem;
+}
+
+html[data-theme="dark"] .dashboard-error-scenarios summary {
+    color: #edf4fa;
+}

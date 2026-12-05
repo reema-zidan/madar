@@ -5,12 +5,12 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="الهيكل المبدئي لإدارة محتوى وتصميم موقع مدار تك">
     <title>تخصيص الموقع | مدار تك</title>
-    <script>document.documentElement.dataset.theme = localStorage.getItem('madar-theme') || 'light';</script>
+    <script>document.documentElement.dataset.theme = localStorage.getItem('madar-theme') || 'light'; document.documentElement.classList.add('dashboard-auth-pending');</script>
     <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.rtl.min.css">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
     <link rel="stylesheet" href="assets/css/dashboard.css">
     <link rel="stylesheet" href="assets/css/admin.css">
-    <style>.dashboard-view[hidden] { display: none !important; }</style>
+    <style>.dashboard-view[hidden] { display: none !important; } html.dashboard-auth-pending body { visibility: hidden; }</style>
 </head>
 <body class="dashboard-body">
     <div class="dashboard-view" data-dashboard-view="overview" data-page-title="تخصيص الموقع">
@@ -228,6 +228,7 @@
                 <a class="dashboard-nav-link" href="#view-overview" data-dashboard-route="overview"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>تخصيص الموقع</span></a>
                 <a class="dashboard-nav-link" href="#view-courses" data-dashboard-route="courses"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>البرامج التدريبية</span></a>
                 <a class="dashboard-nav-link" href="#view-inquiries" data-dashboard-route="inquiries"><i class="fa-solid fa-inbox" aria-hidden="true"></i><span>الاستفسارات</span></a>
+                <a class="dashboard-nav-link" href="#view-users" data-dashboard-route="users"><i class="fa-solid fa-users" aria-hidden="true"></i><span>المستخدمون</span></a>
             </nav>
             <div class="sidebar-footer"><span class="admin-avatar">م</span><span><strong>مدير مدار تك</strong><small>مساحة الإدارة</small></span></div>
         </aside>
@@ -248,6 +249,7 @@
                 <div class="row g-3">
                     <div class="col-md-6"><a class="quick-link-card" href="#view-overview" data-dashboard-route="overview"><span class="quick-link-icon"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i></span><span><strong>تخصيص الموقع</strong><small>إدارة نصوص ومظهر الموقع</small></span><i class="fa-solid fa-arrow-left me-auto" aria-hidden="true"></i></a></div>
                     <div class="col-md-6"><a class="quick-link-card" href="#view-inquiries" data-dashboard-route="inquiries"><span class="quick-link-icon"><i class="fa-solid fa-inbox" aria-hidden="true"></i></span><span><strong>الاستفسارات</strong><small>استعراض نماذج الاستفسارات</small></span><i class="fa-solid fa-arrow-left me-auto" aria-hidden="true"></i></a></div>
+                    <div class="col-md-6"><a class="quick-link-card" href="#view-users" data-dashboard-route="users"><span class="quick-link-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span><span><strong>المستخدمون</strong><small>استعراض حسابات المستخدمين</small></span><i class="fa-solid fa-arrow-left me-auto" aria-hidden="true"></i></a></div>
                 </div>
             </section>
             <footer class="dashboard-footer">مدار تك <span aria-hidden="true">·</span> واجهة لوحة الإدارة</footer>
@@ -338,6 +340,7 @@
                 <a class="dashboard-nav-link" href="#view-overview" data-dashboard-route="overview"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>تخصيص الموقع</span></a>
                 <a class="dashboard-nav-link active" href="#view-courses" aria-current="page" data-dashboard-route="courses"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>البرامج التدريبية</span></a>
                 <a class="dashboard-nav-link" href="#view-inquiries" data-dashboard-route="inquiries"><i class="fa-solid fa-inbox" aria-hidden="true"></i><span>الاستفسارات</span></a>
+                <a class="dashboard-nav-link" href="#view-users" data-dashboard-route="users"><i class="fa-solid fa-users" aria-hidden="true"></i><span>المستخدمون</span></a>
             </nav>
             <div class="sidebar-footer"><span class="admin-avatar">م</span><span><strong>مدير مدار تك</strong><small>مساحة الإدارة</small></span></div>
         </aside>
@@ -357,12 +360,55 @@
                 <a class="dashboard-nav-link" href="#view-overview" data-dashboard-route="overview"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>تخصيص الموقع</span></a>
                 <a class="dashboard-nav-link" href="#view-courses" data-dashboard-route="courses"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>البرامج التدريبية</span></a>
                 <a class="dashboard-nav-link active" href="#view-inquiries" aria-current="page" data-dashboard-route="inquiries"><i class="fa-solid fa-inbox" aria-hidden="true"></i><span>الاستفسارات</span></a>
+                <a class="dashboard-nav-link" href="#view-users" data-dashboard-route="users"><i class="fa-solid fa-users" aria-hidden="true"></i><span>المستخدمون</span></a>
             </nav>
             <div class="sidebar-footer"><span class="admin-avatar">م</span><span><strong>مدير مدار تك</strong><small>مساحة الإدارة</small></span></div>
         </aside>
         <main class="dashboard-main">
             <header class="dashboard-topbar"><div><span class="eyebrow">التواصل</span><h1 class="page-title">الاستفسارات</h1></div><a class="btn btn-outline-secondary btn-sm rounded-pill px-3" href="../index.html"><i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>عرض الموقع</a></header>
             <section class="content-panel"><div class="panel-heading"><div><span class="eyebrow">رسائل التواصل</span><h2>قائمة الاستفسارات</h2></div><span class="count-label">عرض تجريبي</span></div><div class="empty-state"><span class="empty-state-icon"><i class="fa-solid fa-inbox" aria-hidden="true"></i></span><h3>لا توجد استفسارات لعرضها</h3><p>ستظهر هنا واجهة الاستفسارات عند ربط اللوحة بمصدر بيانات.</p></div><div class="table-responsive"><table class="table dashboard-table align-middle mb-0"><thead><tr><th scope="col">الاسم</th><th scope="col">البريد الإلكتروني</th><th scope="col">رقم الهاتف</th><th scope="col">الرسالة</th><th scope="col">التاريخ</th></tr></thead><tbody><tr><td colspan="5" class="text-center text-muted py-4">لا توجد بيانات حالياً</td></tr></tbody></table></div></section>
+            <footer class="dashboard-footer">مدار تك <span aria-hidden="true">·</span> واجهة لوحة الإدارة</footer>
+        </main>
+    </div>
+
+    <div class="dashboard-view" data-dashboard-view="users" data-page-title="المستخدمون" hidden>
+        <aside class="dashboard-sidebar">
+            <a class="dashboard-brand" href="#view-admin" data-dashboard-route="admin"><span class="brand-mark"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><span><strong>MADAR TECH</strong><small>لوحة الإدارة</small></span></a>
+            <div class="sidebar-label">القائمة الرئيسية</div>
+            <nav class="dashboard-nav" aria-label="القائمة الرئيسية">
+                <a class="dashboard-nav-link" href="#view-admin" data-dashboard-route="admin"><i class="fa-solid fa-grid-2" aria-hidden="true"></i><span>نظرة عامة</span></a>
+                <a class="dashboard-nav-link" href="#view-overview" data-dashboard-route="overview"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>تخصيص الموقع</span></a>
+                <a class="dashboard-nav-link" href="#view-courses" data-dashboard-route="courses"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>البرامج التدريبية</span></a>
+                <a class="dashboard-nav-link" href="#view-inquiries" data-dashboard-route="inquiries"><i class="fa-solid fa-inbox" aria-hidden="true"></i><span>الاستفسارات</span></a>
+                <a class="dashboard-nav-link active" href="#view-users" aria-current="page" data-dashboard-route="users"><i class="fa-solid fa-users" aria-hidden="true"></i><span>المستخدمون</span></a>
+            </nav>
+            <div class="sidebar-footer"><span class="admin-avatar">م</span><span><strong>مدير مدار تك</strong><small>مساحة الإدارة</small></span></div>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-topbar"><div><span class="eyebrow">إدارة الحسابات</span><h1 class="page-title">المستخدمون</h1></div><a class="btn btn-outline-secondary btn-sm rounded-pill px-3" href="../index.html"><i class="fa-solid fa-arrow-up-right-from-square ms-2" aria-hidden="true"></i>عرض الموقع</a></header>
+            <div data-users-workspace hidden>
+                <section class="content-panel">
+                    <div class="panel-heading user-management-heading">
+                        <div><span class="eyebrow">حسابات النظام</span><h2>قائمة المستخدمين</h2><p class="user-auth-copy mb-0" data-authenticated-as></p></div>
+                        <div class="user-toolbar"><span class="count-label" data-users-count>0 مستخدم</span><button class="btn btn-primary user-primary-button" type="button" data-add-user><i class="fa-solid fa-plus ms-1" aria-hidden="true"></i>إضافة مستخدم</button><button class="btn btn-outline-secondary" type="button" data-logout>تسجيل الخروج</button></div>
+                    </div>
+                    <p class="user-feedback" data-users-status role="status" aria-live="polite"></p>
+                    <p class="user-feedback" data-users-error role="alert" hidden>تعذر تحميل المستخدمين.</p>
+                    <form class="user-card user-create-card" data-user-create hidden>
+                        <div class="user-card-heading"><div><span class="status-badge">حساب جديد</span><h3>إضافة مستخدم</h3></div></div>
+                        <div class="user-form-grid">
+                            <label class="user-field">الاسم<input class="form-control" name="name" required maxlength="255"></label>
+                            <label class="user-field">البريد الإلكتروني<input class="form-control" name="email" type="email" required maxlength="320"></label>
+                            <label class="user-field">الدور<select class="form-select" name="role"><option value="admin">مدير</option><option value="editor">محرر</option><option value="member" selected>عضو</option></select></label>
+                            <label class="user-field">الحالة<select class="form-select" name="status"><option value="active" selected>نشط</option><option value="inactive">غير نشط</option></select></label>
+                            <label class="user-field user-field-wide">كلمة المرور المؤقتة <small>(12 حرفاً على الأقل)</small><input class="form-control" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128" required></label>
+                        </div>
+                        <div class="user-card-actions"><button class="btn btn-primary user-primary-button" type="submit">إنشاء المستخدم</button><button class="btn btn-outline-secondary" type="button" data-cancel-create>إلغاء</button></div>
+                    </form>
+                    <div class="user-list" data-users-list></div>
+                    <div class="empty-state" data-users-empty hidden><span class="empty-state-icon"><i class="fa-solid fa-users" aria-hidden="true"></i></span><h3>لا يوجد مستخدمون لعرضهم</h3><p>أضف حساباً جديداً للبدء.</p></div>
+                </section>
+            </div>
             <footer class="dashboard-footer">مدار تك <span aria-hidden="true">·</span> واجهة لوحة الإدارة</footer>
         </main>
     </div>
@@ -429,10 +475,51 @@
         </main>
     </div>
 
+    <div class="dashboard-view" data-dashboard-view="profile" data-page-title="حسابي" hidden>
+        <aside class="dashboard-sidebar">
+            <a class="dashboard-brand" href="#view-admin" data-dashboard-route="admin"><span class="brand-mark"><i class="fa-solid fa-graduation-cap" aria-hidden="true"></i></span><span><strong>MADAR TECH</strong><small>لوحة مدار تك</small></span></a>
+            <div class="sidebar-label">القائمة الرئيسية</div>
+            <nav class="dashboard-nav" aria-label="القائمة الرئيسية">
+                <a class="dashboard-nav-link" href="#view-admin" data-dashboard-route="admin"><i class="fa-solid fa-grid-2" aria-hidden="true"></i><span>نظرة عامة</span></a>
+                <a class="dashboard-nav-link" href="#view-overview" data-dashboard-route="overview"><i class="fa-solid fa-pen-to-square" aria-hidden="true"></i><span>تخصيص الموقع</span></a>
+                <a class="dashboard-nav-link" href="#view-courses" data-dashboard-route="courses"><i class="fa-solid fa-book-open" aria-hidden="true"></i><span>البرامج التدريبية</span></a>
+                <a class="dashboard-nav-link" href="#view-inquiries" data-dashboard-route="inquiries"><i class="fa-solid fa-inbox" aria-hidden="true"></i><span>الاستفسارات</span></a>
+                <a class="dashboard-nav-link" href="#view-users" data-dashboard-route="users"><i class="fa-solid fa-users" aria-hidden="true"></i><span>المستخدمون</span></a>
+            </nav>
+            <div class="sidebar-footer"><span class="admin-avatar">م</span><span><strong>حسابي</strong><small>الملف الشخصي</small></span></div>
+        </aside>
+        <main class="dashboard-main">
+            <header class="dashboard-topbar">
+                <div><span class="eyebrow">إعدادات الحساب</span><h1 class="page-title">حسابي</h1></div>
+                <button class="btn btn-outline-secondary btn-sm rounded-pill px-3" type="button" data-profile-logout><i class="fa-solid fa-arrow-right-from-bracket ms-2" aria-hidden="true"></i>تسجيل الخروج</button>
+            </header>
+            <section class="workspace-panel">
+                <div class="panel-heading">
+                    <div><span class="eyebrow">البيانات الشخصية</span><h2>معلومات الحساب</h2></div>
+                    <span class="status-badge" data-profile-role></span>
+                </div>
+                <form id="profileForm">
+                    <div class="workspace-grid">
+                        <label class="workspace-field">الاسم<input class="form-control" name="name" autocomplete="name" required maxlength="255"></label>
+                        <label class="workspace-field">البريد الإلكتروني<input class="form-control" name="email" type="email" autocomplete="email" required maxlength="320"></label>
+                        <label class="workspace-field">كلمة المرور الحالية <span class="text-muted">(مطلوبة لتغيير كلمة المرور)</span><input class="form-control" name="current_password" type="password" autocomplete="current-password" maxlength="128"></label>
+                        <label class="workspace-field">كلمة المرور الجديدة <span class="text-muted">(اتركها فارغة دون تغيير)</span><input class="form-control" name="password" type="password" autocomplete="new-password" minlength="12" maxlength="128"></label>
+                    </div>
+                    <div class="workspace-actions"><button class="workspace-save" type="submit"><i class="fa-solid fa-floppy-disk ms-1" aria-hidden="true"></i>حفظ بيانات الحساب</button></div>
+                    <p class="workspace-status" data-profile-status role="status" aria-live="polite"></p>
+                </form>
+            </section>
+        </main>
+    </div>
+
     <script src="../assets/js/script.js"></script>
     <script src="../assets/js/site-content.js"></script>
+    <script src="assets/js/dashboard-error-handler.js"></script>
+    <script src="assets/js/dashboard-auth-guard.js"></script>
+    <script src="assets/js/dashboard-profile.js"></script>
     <script src="assets/js/editor.js"></script>
     <script src="assets/js/dashboard-workspaces.js"></script>
     <script src="assets/js/dashboard-navigation.js"></script>
+    <script src="assets/js/dashboard-users.js"></script>
 </body>
 </html>
